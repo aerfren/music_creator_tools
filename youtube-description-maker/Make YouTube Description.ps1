@@ -982,7 +982,10 @@ function Ask-DescriptionForm([string]$preTitle,[string]$preLyrics,[string]$sourc
   $inclNo = New-Object System.Windows.Forms.RadioButton
   $inclNo.Text = 'No'; $inclNo.Left = 220; $inclNo.Top = ($y+1); $inclNo.AutoSize = $true
   if(ConvertTo-BoolFlag $saved.includeLyrics $true){ $inclYes.Checked = $true } else { $inclNo.Checked = $true }
-  $form.Controls.AddRange(@($lIncl,$inclYes,$inclNo))
+  $inclPanel = New-Object System.Windows.Forms.Panel; $inclPanel.Left = 140; $inclPanel.Top = $y; $inclPanel.Width = 200; $inclPanel.Height = 26
+  $inclYes.Left = 10; $inclYes.Top = 1; $inclNo.Left = 80; $inclNo.Top = 1
+  $inclPanel.Controls.AddRange(@($inclYes,$inclNo))
+  $form.Controls.AddRange(@($lIncl,$inclPanel))
   $y += 32
 
   $lLyr = New-Object System.Windows.Forms.Label
