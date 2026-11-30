@@ -43,12 +43,15 @@ If Windows blocks the script, right-click `Make SunoMV Cover.ps1`, open **Proper
 
 ## YouTube Description Maker
 
-Drop an MP3 or a `.txt` file on `Make YouTube Description.bat`. You can also double-click the bat file and paste the text yourself. Choose **Type: Song** or **Type: Video** (the tool remembers your last choice).
+Drop an MP3, a video, or a `.txt` file on `Make YouTube Description.bat`. You can also double-click the bat file and paste the text yourself. Choose **Type: Song** or **Type: Video** (the tool remembers your last choice).
+
+Common video types all work, including **MP4**, MOV, M4V, WEBM, MKV, AVI, WMV, MPG, FLV, and 3GP. That matters because YouTube takes the video you upload, not an MP3.
 
 In **Song** mode the tool:
 
 - Reads the song **title** and the **embedded lyrics** from the MP3's ID3 tags when those tags are present.
 - Reads a lyrics text file, or the words you paste into the window.
+- If you drop a **song video**, takes the title from the filename (or the video's tags) and looks for a matching MP3 or lyrics `.txt` in the same folder, and in your **Music** and **Downloads** folders. It will also use lyrics stored in the video file itself when they are present. If nothing is found, the form still opens so you can paste or browse for the lyrics.
 - Uses **your own free Gemini API key** to write a clean introduction around those lyrics. Your lyrics are copied exactly, including section tags such as `[Verse 1]` and `[Chorus]`, unless you choose **Include lyrics: No**. That Yes/No choice is remembered.
 - Lets you pick a playlist or leave it on **Auto-pick** (Worship, Faith, Heartstrings, Watchman, Humor, or another short honest name).
 
@@ -66,7 +69,7 @@ The first time you run it, paste a free key from [Google AI Studio](https://aist
 
 The same window remembers your artist name, an optional email for sheet-music requests, and the name on the copyright line.
 
-If the description is longer than YouTube's 5,000-character limit, the tool warns you and, in Song mode, leaves the lyrics whole. When you write a new description with the same title, the previous file is moved into an `old` folder with a date stamp, and kept.
+If the description is longer than YouTube's 5,000-character limit, the tool warns you and, in Song mode, leaves the lyrics whole. When you write a new description with the same title, the previous file is overwritten. If a dropped file is not a supported type, a message lists what you can use (an MP4 or other common video, an MP3, or a lyrics `.txt`). The "Done" line in the black window appears only after a description is actually saved.
 
 This tool needs the internet, because Gemini writes the introduction.
 
@@ -77,7 +80,7 @@ Download: [`docs/downloads/youtube-description-maker.zip`](docs/downloads/youtub
 
 1. Unzip `youtube-description-maker.zip` and leave the files together.
 2. Double-click `Make YouTube Description.bat`, paste your free Gemini API key, and fill in your artist name.
-3. Choose **Song** or **Video**, drop an MP3 or a `.txt` file onto the bat file (or paste the text), check the title, and click **Write my description**. Open **Options...** if you want links or other extras.
+3. Choose **Song** or **Video**, drop an MP3, a video, or a `.txt` file onto the bat file (or paste the text), check the title, and click **Write my description**. Open **Options...** if you want links or other extras.
 
 If Windows blocks the script, right-click `Make YouTube Description.ps1`, open **Properties**, tick **Unblock** if you see it, and click **OK**.
 
